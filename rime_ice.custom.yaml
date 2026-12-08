@@ -1,0 +1,26 @@
+__patch:
+# Rx: iDvel/rime-ice:others/recipes/grammar:schema=rime_ice {
+  - patch/+:
+      grammar:
+        language: wanxiang-lts-zh-hans
+        collocation_max_length: 6
+        collocation_min_length: 3
+        collocation_penalty: -14
+        non_collocation_penalty: -6
+        weak_collocation_penalty: -100
+        rear_penalty: -20
+      translator/contextual_suggestions: false
+      translator/max_homophones: 8
+# }
+# 自定义：中英文自动空格 + 标点成对上屏 {
+  - patch/+:
+      engine/processors/@before 0: lua_processor@*auto_space
+      punctuator/half_shape:
+        __include: default:/punctuator/half_shape  # 先引入完整默认表，再覆盖下面几个键
+        '(': '（）'
+        '[': '【】'
+        '{': '「」'
+        '<': '《》'
+        '"': '“”'
+        "'": '‘’'
+# }
