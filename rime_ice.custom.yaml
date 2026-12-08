@@ -24,3 +24,9 @@ __patch:
         '"': '“”'
         "'": '‘’'
 # }
+# 自定义：模糊音 in ↔ ing（前后鼻音不区分）{
+  - patch/+:
+      speller/algebra/+:
+        - derive/in$/ing/
+        - derive/ing$/in/
+# }
